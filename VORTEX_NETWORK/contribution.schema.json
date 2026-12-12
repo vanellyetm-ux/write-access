@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vortex Research Contribution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contribution_id", "researcher_handle", "category", "summary", "status", "created_at"],
+  "properties": {
+    "contribution_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "researcher_handle": {"type": "string", "minLength": 1, "maxLength": 128},
+    "category": {"enum": ["secure_code_review", "dependency_audit", "log_analysis", "configuration_review", "privacy_review", "responsible_disclosure", "documentation"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "scope_authorization_ref": {"type": ["string", "null"], "maxLength": 256},
+    "evidence_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["PROPOSED", "REVIEWED", "ACCEPTED", "DECLINED"]},
+    "reviewer_handle": {"type": ["string", "null"], "maxLength": 128},
+    "decision_reason": {"type": ["string", "null"], "maxLength": 2000},
+    "created_at": {"type": "string", "format": "date-time"},
+    "reviewed_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}
